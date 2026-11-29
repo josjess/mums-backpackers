@@ -32,6 +32,8 @@ Email send attempts and retry state are stored on `booking_requests`. There is n
 
 The admin dashboard uses `admin_users` and `admin_sessions`. Apply migration 003 before using `/admin/setup`. Set a unique, randomly generated `ADMIN_SETUP_TOKEN` of at least 32 characters in the ignored `.env.local` file. Use it once to create the initial administrator; public admin registration is not available. After setup, remove `ADMIN_SETUP_TOKEN` from `.env.local` and restart the server. Passwords are stored as scrypt hashes, and session tokens are stored only as SHA-256 hashes. The setup endpoint rejects further account creation once an administrator exists.
 
+To add another administrator, run `npm run admin:create -- admin@example.com` from the project root using the updated database credentials in `.env.local` (or `.env`). The command prompts for and confirms the password without echoing it, then stores it using the same scrypt format as the application. Run it only from a trusted terminal; do not put the password in command arguments or share it in chat.
+
 ## Admin property management
 
 Apply migration 004 once after migration 003. It extends `accommodation_units` (the same inventory used by availability and bookings) and adds a separate `accommodation_unit_images` table. Existing apartment records and booking history are preserved. Admins can deactivate a property instead of deleting a unit referenced by past bookings. Standard adult occupancy remains two, matching the existing database constraint and booking validation; child and additional-bed limits remain unset until the administrator configures them.
